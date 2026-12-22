@@ -112,9 +112,9 @@ There is no build step: the `extension` folder is exactly what Chrome runs. Afte
 ### Release
 
 1. Raise the version: `npm version X.Y.Z --no-git-tag-version` (package.json and package-lock.json), then the same number in `extension/manifest.json` and `extension/export.js` (`PRODUCER`, written into every file); `npm test` checks that the manifest and the file agree. Then run `UPDATE_GOLDEN=1 npm test` and review the diff.
-2. `scripts/package.sh` packs `extension/` into `dist/duetta-chat-export.zip` with `manifest.json` at the root of the zip.
-3. `gh release create vX.Y.Z dist/duetta-chat-export.zip`. Keep the file name: the download link above always points to the latest release's `duetta-chat-export.zip`.
-4. The same zip goes to the Chrome Web Store; the listing texts and pictures are in [`store/`](store/).
+2. Describe the version in [`RELEASE_NOTES.md`](RELEASE_NOTES.md), under the heading `### What's new in X.Y.Z`: the file becomes the text of the release.
+3. Commit, then push the tag: `git tag vX.Y.Z && git push origin main vX.Y.Z`. The [Release workflow](.github/workflows/release.yml) checks that the manifest and the notes are for this version, runs `scripts/package.sh`, which packs `extension/` into `dist/duetta-chat-export.zip` with `manifest.json` at the root of the zip, and publishes the release with that file. Don't create the release by hand. Keep the file name: the download link above always points to the latest release's `duetta-chat-export.zip`.
+4. The zip from the release goes to the Chrome Web Store; the listing texts and pictures are in [`store/`](store/).
 
 ### Limitations
 
